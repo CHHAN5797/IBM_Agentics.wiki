@@ -112,19 +112,7 @@ or **a representative of democratic consensus** (voter perspective).
 
 ---
 
-### **3.4 Implementation & Output Summary**
 
-All metrics are computed automatically in the analysis pipeline:
-
-| Output File | Contents | Key Columns |
-|--------------|-----------|--------------|
-| `proposal_alignment_stats.csv` | Proposal-level summary | `token_weighted_alignment_Sp`, `ai_token_weighted_alignment`, `ai_headcount_alignment` |
-| `voter_alignment_stats.csv` | Voter-level alignment metrics | `avg_token_weighted_alignment`, `token_weighted_personal_alignment`, `headcount_agreement` |
-| `ai_vs_humans_summary.txt` | Aggregate comparison summary | Ā<sup>AI</sup>, Ĥ<sup>AI</sup>, P(AI=final), mean/median of human metrics |
-
-All calculations follow the formal definitions above, with full reproducibility ensured across proposals, voters, and DAO spaces.
-
----
 
 ## 🧮 **Evaluation Pipeline (Process Flow)**
 
@@ -172,3 +160,17 @@ style I fill:#e0f7fa,stroke:#00838f,stroke-width:1px
 > **Data collected:** Protocol-level token prices, total value locked (TVL), revenue, and trading volume time series; daily open–high–low–close (OHLC) data for each governance token.  
 > **Purpose:** Quantifies the economic consequences of governance outcomes and provides the empirical basis for counterfactual market evaluation.  
 > By comparing the **realized market response** following the community’s actual decision with the **simulated counterfactual response** that would have occurred under the agentic AI’s choice, this MCP pair enables direct estimation of how AI-assisted decision-making could have influenced protocol-level financial performance.
+
+### **3.4 Implementation & Output Summary**
+
+All metrics are computed automatically in the analysis pipeline:
+
+| Output File | Contents | Key Columns |
+|--------------|-----------|--------------|
+| `proposal_alignment_stats.csv` | Proposal-level summary | `token_weighted_alignment_Sp`, `ai_token_weighted_alignment`, `ai_headcount_alignment` |
+| `voter_alignment_stats.csv` | Voter-level alignment metrics | `avg_token_weighted_alignment`, `token_weighted_personal_alignment`, `headcount_agreement` |
+| `ai_vs_humans_summary.txt` | Aggregate comparison summary | Ā<sup>AI</sup>, Ĥ<sup>AI</sup>, P(AI=final), mean/median of human metrics |
+
+All calculations follow the formal definitions above, with full reproducibility ensured across proposals, voters, and DAO spaces.
+
+---
