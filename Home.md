@@ -95,7 +95,6 @@ To evaluate AI relative to individual human voters, we define analogous measures
 
 To evaluate AI relative to individual human voters, we define analogous measures in headcount scale.
 
-
 $$
 H^{\mathrm{AI}}_{p} \;=\; \frac{\#\{\,i \;:\; \text{vote}_{i,p} = \text{AI}_{p}\,\}}{N^{\text{voters}}_{p}}
 $$
