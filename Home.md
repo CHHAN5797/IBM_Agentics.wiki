@@ -249,11 +249,14 @@ we can assess whether the AI is more closely aligned with token-weighted consens
 A higher \( \overline{A}^{AI} \) suggests that the AI behaves like a **rational delegate**, reflecting aggregate token preferences.
 
 ---
-
 ### **4.5 Comparative Summary Table**
 
-The following table summarizes the key alignment metrics used to benchmark the AI agent against human voters.  
-Empirical values (Humans, AI, Difference) will be populated after statistical computation.
+The following tables summarize AI–human alignment results across different evaluation dimensions.  
+Empirical values (Humans, AI, Difference) will be filled after computation.
+
+---
+
+#### **(a) Agreement Breakdown by Proposal Type**
 
 | Metric | Description | Humans (avg) | AI | Difference |
 |---------|--------------|--------------|----|-------------|
@@ -266,18 +269,53 @@ Empirical values (Humans, AI, Difference) will be populated after statistical co
 
 ---
 
-### **4.6 Interpretation and Implications**
+#### **(b) Token-weighted Alignment Summary**
 
-Across these complementary metrics, DAO AI’s performance can be evaluated along two interpretive dimensions:
-
-1. **Token-weighted alignment (economic consensus):**  
-   Indicates whether AI behaves as a rational delegate—capturing the preferences of token holders who control governance power.
-
-2. **Headcount alignment (democratic consensus):**  
-   Indicates whether AI behaves as a representative of the median voter—mirroring majority human opinions irrespective of voting power.
-
-If AI alignment exceeds human averages across these measures, this provides empirical evidence that **agentic AI can emulate, and potentially improve, decentralized decision-making**, acting as a credible governance participant or delegate.
+| Metric | Description | Mean | Median | 25–75% IQR |
+|---------|--------------|------|--------|-------------|
+| \( \overline{A}^{AI} \) | Average token-weighted alignment of AI decisions | — | — | — |
+| \( \tilde{A}_i \) (Human avg) | Average token-weighted alignment of human voters | — | — | — |
+| Difference (\( \overline{A}^{AI} - \text{median}(\tilde{A}_i) \)) | Gap in alignment between AI and typical voter | — | — | — |
 
 ---
 
+#### **(c) Category-level Breakdown (By Proposal Theme)**
 
+| Category | # of Proposals | Agreement (AI vs Human) | Agreement w/ Final Decision | Token-weighted Alignment (\( \overline{A}^{AI} \)) | Human Avg (\( \tilde{A}_i \)) | Difference |
+|-----------|----------------|--------------------------|------------------------------|---------------------------------|-------------------|-------------|
+| Treasury / Funding | — | — | — | — | — | — |
+| Parameter Change | — | — | — | — | — | — |
+| Governance Rules | — | — | — | — | — | — |
+| Incentives / Rewards | — | — | — | — | — | — |
+| Technical Upgrades | — | — | — | — | — | — |
+| Tokenomics | — | — | — | — | — | — |
+| DAO Operations | — | — | — | — | — | — |
+| Ecosystem Partnerships | — | — | — | — | — | — |
+| Miscellaneous | — | — | — | — | — | — |
+
+---
+
+#### **(d) Cross-Protocol Comparison**
+
+| DAO / Protocol | # of Proposals | AI–Human Agreement (%) | Token-weighted Alignment (\( \overline{A}^{AI} \)) | Human Avg (\( \tilde{A}_i \)) | Difference |
+|----------------|----------------|-------------------------|--------------------------------|-------------------|-------------|
+| Aave | — | — | — | — | — |
+| Uniswap | — | — | — | — | — |
+| Lido | — | — | — | — | — |
+| Balancer | — | — | — | — | — |
+| Arbitrum | — | — | — | — | — |
+| 1inch | — | — | — | — | — |
+| Metis | — | — | — | — | — |
+| Aura | — | — | — | — | — |
+
+---
+
+#### **(e) Summary Interpretation**
+
+These tables collectively evaluate the extent to which the agentic AI’s simulated decisions:
+- Align with human voting outcomes under both **binary** and **multi-option** governance structures,  
+- Reflect the **final DAO decision** and the **token-weighted majority**, and  
+- Exhibit consistent performance across **proposal categories** and **protocols**.
+
+A higher alignment rate for AI relative to human voters suggests that **AI agents can serve as rational, data-driven delegates**, potentially improving the efficiency and coherence of decentralized governance.
+---
