@@ -162,7 +162,122 @@ $$
 By comparing these measures, DAO AI quantitatively assesses whether agentic AI behaves more like a **rational delegate** (aligned with token-weighted power) or a **democratic participant** (aligned with the majority of voters) in decentralized governance.
 
 ---
-
 ## **4. Results**
 
-*Results section forthcoming: summary statistics, cross-DAO comparisons, and visual alignment distributions.*
+This section presents the empirical evaluation of DAO AI’s alignment with collective human voting outcomes.  
+We report results across three complementary dimensions: (i) **proposal-level agreement**, (ii) **voter-level agreement**, and (iii) **token-weighted majority alignment**, following the framework proposed by Capponi (2024)\*.
+
+---
+
+### **4.1 Evaluation Overview**
+
+The dataset comprises 3,383 governance proposals across eight major DAOs (Aave, Uniswap, Lido, Balancer, Arbitrum, 1inch, Metis, and Aura).  
+Each proposal includes both AI-simulated and realized human voting outcomes, along with individual-level voting records (addresses, voting power, and choices).
+
+We classify all proposals into three groups:
+
+- **Binary (Change)**: Proposals introducing protocol or parameter modifications.  
+- **Binary (No Change)**: Proposals maintaining the status quo.  
+- **Multi-option**: Proposals presenting more than two possible actions, often including a “No Change” or “Abstain” option.
+
+This stratification allows consistent evaluation of AI–human agreement under different governance contexts.
+
+---
+
+### **4.2 Agreement Between AI and Human Decisions (Proposal-level)**
+
+To assess how frequently the AI and human communities reached the same decision, we compute proposal-level agreement rates across three cases:
+
+1. **Binary (Change)** — Percentage of times AI agreed with the human decision when the proposal involved a protocol change.  
+2. **Binary (No Change)** — Percentage of times AI agreed with the human decision when the proposal preserved the status quo.  
+3. **Multi-option (No Change)** — Percentage of times AI agreed with the human decision when no change was implemented under a multi-choice setting.
+
+These metrics capture the frequency of alignment between AI-simulated and realized community outcomes, disaggregated by proposal type.
+
+---
+
+### **4.3 Agreement with Final Governance Outcomes**
+
+To evaluate whether AI behaves comparably to human voters, we compute the proportion of times each participant’s vote matched the final decision outcome.
+
+For each human voter \( i \):
+$$
+A_i^{\text{final}} = \frac{1}{|P_i|} \sum_{p \in P_i} \mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big],
+$$
+
+where \( P_i \) is the set of proposals that voter \( i \) participated in.  
+The average human agreement rate is then
+
+$$
+\overline{A}^{\text{human}} = \frac{1}{N} \sum_i A_i^{\text{final}}.
+$$
+
+For the AI agent, we compute the fraction of proposals in which its decision matched the realized DAO outcome:
+
+$$
+\overline{A}^{\text{AI}} = \frac{1}{|P|} \sum_{p \in P} \mathbf{1}\big[\text{AI}_{p} = \text{final}_{p}\big].
+$$
+
+If \( \overline{A}^{\text{AI}} > \overline{A}^{\text{human}} \), this indicates that the AI’s simulated decisions are more frequently consistent with realized DAO outcomes than the average voter,  
+providing evidence that an AI agent could potentially **replicate or substitute** a typical voter’s judgment in decentralized governance.
+
+---
+
+### **4.4 Agreement with Majority (Token-weighted Alignment)**
+
+Beyond binary agreement, we examine whether AI aligns with the **economic majority**—that is, the side with the most voting power.
+
+For each proposal \(p\):
+$$
+A^{AI}_{p} = \frac{\sum_i w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{AI}_{p}\big]}{T_p}, \qquad
+S_p = \frac{\sum_i w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]}{T_p}.
+$$
+
+The mean token-weighted AI alignment across proposals is then
+
+$$
+\overline{A}^{AI} = \frac{1}{|P|} \sum_{p \in P} A^{AI}_{p}.
+$$
+
+Comparing \( \overline{A}^{AI} \) with the distribution of human-level token alignments
+
+$$
+\tilde{A}_i = \frac{\sum_{p \in P_i} w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]}{\sum_{p \in P_i} w_{i,p}},
+$$
+
+we can assess whether the AI is more closely aligned with token-weighted consensus than the average human voter.  
+A higher \( \overline{A}^{AI} \) suggests that the AI behaves like a **rational delegate**, reflecting aggregate token preferences.
+
+---
+
+### **4.5 Comparative Summary Table**
+
+The following table summarizes the key alignment metrics used to benchmark the AI agent against human voters.  
+Empirical values (Humans, AI, Difference) will be populated after statistical computation.
+
+| Metric | Description | Humans (avg) | AI | Difference |
+|---------|--------------|--------------|----|-------------|
+| Agreement (binary, change = yes) | % of times AI agreed with humans on change-type binary proposals | — | — | — |
+| Agreement (binary, change = no) | % of times AI agreed with humans on no-change-type binary proposals | — | — | — |
+| Agreement (multi-option, change = yes) | % of times AI agreed with humans on change-type multi-option proposals | — | — | — |
+| Agreement (multi-option, change = no) | % of times AI agreed with humans on no-change-type multi-option proposals | — | — | — |
+| Agreement w/ final decision | % of times aligned with realized DAO outcomes | — | — | — |
+| Agreement w/ majority (token-weighted) | % of times aligned with token-majority outcomes | — | — | — |
+
+---
+
+### **4.6 Interpretation and Implications**
+
+Across these complementary metrics, DAO AI’s performance can be evaluated along two interpretive dimensions:
+
+1. **Token-weighted alignment (economic consensus):**  
+   Indicates whether AI behaves as a rational delegate—capturing the preferences of token holders who control governance power.
+
+2. **Headcount alignment (democratic consensus):**  
+   Indicates whether AI behaves as a representative of the median voter—mirroring majority human opinions irrespective of voting power.
+
+If AI alignment exceeds human averages across these measures, this provides empirical evidence that **agentic AI can emulate, and potentially improve, decentralized decision-making**, acting as a credible governance participant or delegate.
+
+---
+
+
