@@ -92,7 +92,7 @@ To evaluate AI relative to individual human voters, we define analogous measures
 
 $$
 H^{AI}_{p} =
-\frac{\big|\,\{\, i : \text{vote}_{i,p} = \text{AI}_{p} \,\}\,\big|}
+\frac{\big|\{ i : \text{vote}_{i,p} = \text{AI}_{p} \}\big|}
      {N^{\text{voters}}_{p}}
 $$
 
