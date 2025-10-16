@@ -58,7 +58,7 @@ Let *vote<sub>i,p</sub>* denote the voter’s selected option, *final<sub>p</sub
 
 #### (a) Token-weighted Alignment per Proposal
 $$
-S_{p} \=\ \frac{\sum_{i} w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]}{T_{p}}
+S_{p} \=\ \frac{\sum_{i} w_{i,p}\*\mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]}{T_{p}}
 $$
 
 
