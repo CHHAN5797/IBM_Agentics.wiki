@@ -129,43 +129,6 @@ or **a representative of democratic consensus** (voter perspective).
 
 ---
 
-
-## Evaluation Pipeline (Process Flow)
-
-```mermaid
-flowchart TD
-
-A[Snapshot Proposals & Votes]
-B[LLM Normalization]
-C[Agentic AI Decision (AI_p)]
-D[Proposal Metadata + Voter Data]
-E[Merge: AI_p with DAO Proposals]
-F1[Token-weighted Alignment]
-F2[Headcount Alignment]
-G1[Compute S_p, A_p^AI, \~A_i, \=A^AI]
-G2[Compute H_p^AI, Â_i, \=H^AI]
-H[Comparative Summary]
-I[Outputs: proposal_alignment_stats.csv; voter_alignment_stats.csv; ai_vs_humans_summary.txt]
-
-A --> B
-B --> C
-
-A --> D
-C --> E
-D --> E
-
-E --> F1
-E --> F2
-
-F1 --> G1
-F2 --> G2
-
-G1 --> H
-G2 --> H
-
-H --> I
-
-
 ## **4. Results**
 
 
