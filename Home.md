@@ -316,6 +316,5 @@ These tables collectively evaluate the extent to which the agentic AI’s simula
 - Align with human voting outcomes under both **binary** and **multi-option** governance structures,  
 - Reflect the **final DAO decision** and the **token-weighted majority**, and  
 - Exhibit consistent performance across **proposal categories** and **protocols**.
-
 A higher alignment rate for AI relative to human voters suggests that **AI agents can serve as rational, data-driven delegates**, potentially improving the efficiency and coherence of decentralized governance.
 ---
