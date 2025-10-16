@@ -67,7 +67,7 @@ Measures the fraction of total voting power that supported the winning outcome.
 
 #### (b) AI Token-weighted Alignment
 $$
-A^{\mathrm{AI}}_{p} \;=\; \frac{\sum_{i} w_{i,p}\,\mathbf{1}\{\,\text{vote}_{i,p} = \text{AI}_{p}\,\}}{T_{p}}
+A^{\mathrm{AI}}_{p} = \frac{\sum_{i} w_{i,p}\*\mathbf{1}\big[\text{vote}_{i,p} = \text{AI}_{p}\big]}{T_{p}}
 $$
 
 Represents the share of total tokens that voted the same way as the AI.
@@ -75,8 +75,8 @@ Represents the share of total tokens that voted the same way as the AI.
 ### (c) Voter-level Token-weighted Benchmark
 
 $$
-\tilde{A}_{i} \;=\;
-\frac{\sum_{p \in P_{i}} w_{i,p}\,\mathbf{1}\{\,\text{vote}_{i,p} = \text{final}_{p}\,\}}
+\tilde{A}_{i} =
+\frac{\sum_{p \in P_{i}} w_{i,p}\*\mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]}
      {\sum_{p \in P_{i}} w_{i,p}}
 $$
 
@@ -91,17 +91,18 @@ To evaluate AI relative to individual human voters, we define analogous measures
 #### (a) AI Headcount Alignment per Proposal
 
 $$
-H^{\mathrm{AI}}_{p} \;=\; 
-\frac{\lvert\,\{\, i \;|\; \text{vote}_{i,p} = \text{AI}_{p} \,\}\,\rvert}
+H^{\mathrm{AI}}_{p} =
+\frac{\big\lvert\,\{\, i \;|\; \text{vote}_{i,p} = \text{AI}_{p} \,\}\*\big\rvert}
      {N^{\text{voters}}_{p}}
 $$
 
 Fraction of voters whose choice matched the AI’s choice.
 
 #### (b) Human Headcount Alignment per Voter
-
 $$
-\hat{A}_{i} \;=\; \frac{1}{\lvert P_{i}\rvert}\,\sum_{p \in P_{i}} \mathbf{1}\{\,\text{vote}_{i,p} = \text{final}_{p}\,\}
+\hat{A}_{i} =
+\frac{1}{\lvert P_{i}\rvert}\,
+\sum_{p \in P_{i}} \mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]
 $$
 
 Fraction of proposals in which voter \(i\) voted for the winning option.
