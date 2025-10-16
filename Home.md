@@ -61,20 +61,29 @@ Let *vote<sub>i,p</sub>* denote the voter’s selected option,
 and *AI<sub>p</sub>* the option chosen by the AI.
 
 #### (a) Token-weighted Alignment per Proposal
-S_p = ( Σ_i w_{i,p} · 1{ vote_{i,p} = final_p } ) / T_p
+$$
+S_{p} \;=\; \frac{\sum_{i} w_{i,p}\,\mathbf{1}\{\,\text{vote}_{i,p} = \text{final}_{p}\,\}}{T_{p}}
+$$
 
-*Measures the fraction of total voting power that supported the winning outcome.*
+Measures the fraction of total voting power that supported the winning outcome.
+
 
 #### (b) AI Token-weighted Alignment
-A_p^AI = ( Σ_i w_{i,p} · 1{ vote_{i,p} = AI_p } ) / T_p
+$$
+A^{\mathrm{AI}}_{p} \;=\; \frac{\sum_{i} w_{i,p}\,\mathbf{1}\{\,\text{vote}_{i,p} = \text{AI}_{p}\,\}}{T_{p}}
+$$
 
-*Represents the share of total tokens that voted the same way as the AI.*
+Represents the share of total tokens that voted the same way as the AI.
 
-#### (c) Voter-level Token-weighted Benchmark
-Ã_i = ( Σ_{p∈P_i} w_{i,p} · 1{ vote_{i,p} = final_p } ) / ( Σ_{p∈P_i} w_{i,p} )
+### (c) Voter-level Token-weighted Benchmark
 
+$$
+\tilde{A}_{i} \;=\;
+\frac{\sum_{p \in P_{i}} w_{i,p}\,\mathbf{1}\{\,\text{vote}_{i,p} = \text{final}_{p}\,\}}
+     {\sum_{p \in P_{i}} w_{i,p}}
+$$
 
-*Measures how much of a voter’s token share typically aligned with the winning outcomes.*
+Measures how much of a voter’s token share typically aligned with the winning outcomes.
 
 ---
 
@@ -84,14 +93,22 @@ To evaluate AI relative to individual human voters, we define analogous measures
 
 #### (a) AI Headcount Alignment per Proposal
 
-H_p^AI = (# of voters whose choice = AI_p) / N_p^{voters}
-*Fraction of voters whose choice matched the AI’s choice.*
+To evaluate AI relative to individual human voters, we define analogous measures in headcount scale.
+
+
+$$
+H^{\mathrm{AI}}_{p} \;=\; \frac{\#\{\,i \;:\; \text{vote}_{i,p} = \text{AI}_{p}\,\}}{N^{\text{voters}}_{p}}
+$$
+
+Fraction of voters whose choice matched the AI’s choice.
 
 #### (b) Human Headcount Alignment per Voter
-Â_i = (1 / |P_i|) Σ_{p∈P_i} 1{ vote_{i,p} = final_p }
 
-*Fraction of proposals in which voter i voted for the winning option.*
+$$
+\hat{A}_{i} \;=\; \frac{1}{\lvert P_{i}\rvert}\,\sum_{p \in P_{i}} \mathbf{1}\{\,\text{vote}_{i,p} = \text{final}_{p}\,\}
+$$
 
+Fraction of proposals in which voter \(i\) voted for the winning option.
 ---
 
 ### **3.3 Comparative Interpretation**
@@ -113,41 +130,41 @@ or **a representative of democratic consensus** (voter perspective).
 ---
 
 
-
-## 🧮 **Evaluation Pipeline (Process Flow)**
+## Evaluation Pipeline (Process Flow)
 
 ```mermaid
 flowchart TD
 
-A[📄 Snapshot Proposals & Votes] --> B[🧠 LLM Normalization]
-B --> C[🤖 Agentic AI Decision (AI_p)]
-A --> D[📊 Proposal Metadata + Voter Data]
-C --> E[🔗 Merge: AI_p with DAO Proposals]
+A[Snapshot Proposals & Votes]
+B[LLM Normalization]
+C[Agentic AI Decision (AI_p)]
+D[Proposal Metadata + Voter Data]
+E[Merge: AI_p with DAO Proposals]
+F1[Token-weighted Alignment]
+F2[Headcount Alignment]
+G1[Compute S_p, A_p^AI, \~A_i, \=A^AI]
+G2[Compute H_p^AI, Â_i, \=H^AI]
+H[Comparative Summary]
+I[Outputs: proposal_alignment_stats.csv; voter_alignment_stats.csv; ai_vs_humans_summary.txt]
+
+A --> B
+B --> C
+
+A --> D
+C --> E
 D --> E
 
-E --> F1[⚖️ Token-weighted Alignment]
-E --> F2[👥 Headcount Alignment]
+E --> F1
+E --> F2
 
-F1 --> G1[Compute S_p, A_p^AI, Ã_i, Ā^AI]
-F2 --> G2[Compute H_p^AI, Â_i, Ĥ^AI]
+F1 --> G1
+F2 --> G2
 
-G1 & G2 --> H[📈 Comparative Summary]
-H --> I[🗂️ Outputs:
-- proposal_alignment_stats.csv
-- voter_alignment_stats.csv
-- ai_vs_humans_summary.txt]
+G1 --> H
+G2 --> H
 
-style A fill:#f4f4f4,stroke:#888,stroke-width:1px
-style B fill:#e3f2fd,stroke:#5fa8d3,stroke-width:1px
-style C fill:#c8e6c9,stroke:#4caf50,stroke-width:1px
-style D fill:#fff3e0,stroke:#ffa726,stroke-width:1px
-style E fill:#fbe9e7,stroke:#f4511e,stroke-width:1px
-style F1 fill:#ede7f6,stroke:#7e57c2,stroke-width:1px
-style F2 fill:#ede7f6,stroke:#7e57c2,stroke-width:1px
-style G1 fill:#d1c4e9,stroke:#673ab7,stroke-width:1px
-style G2 fill:#d1c4e9,stroke:#673ab7,stroke-width:1px
-style H fill:#f3e5f5,stroke:#9c27b0,stroke-width:1px
-style I fill:#e0f7fa,stroke:#00838f,stroke-width:1px
+H --> I
+
 
 ## **4. Results**
 
