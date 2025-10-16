@@ -53,11 +53,8 @@ The evaluation proceeds in two complementary scales:
 ### **3.1 Alignment Measures**
 
 Let proposals be indexed by *p* and voters by *i*.  
-Let *w<sub>i,p</sub>* denote the voting power of voter *i* on proposal *p*,  
-and *T<sub>p</sub> = Σ<sub>i</sub> w<sub>i,p</sub>* be the total voting power cast on proposal *p*.  
-Let *vote<sub>i,p</sub>* denote the voter’s selected option,  
-*final<sub>p</sub>* the final winning option,  
-and *AI<sub>p</sub>* the option chosen by the AI.
+Let *w<sub>i,p</sub>* denote the voting power of voter *i* on proposal *p*, and *T<sub>p</sub> = Σ<sub>i</sub> w<sub>i,p</sub>* be the total voting power cast on proposal *p*.  
+Let *vote<sub>i,p</sub>* denote the voter’s selected option, *final<sub>p</sub>* the final winning option, and *AI<sub>p</sub>* the option chosen by the AI.
 
 #### (a) Token-weighted Alignment per Proposal
 $$
