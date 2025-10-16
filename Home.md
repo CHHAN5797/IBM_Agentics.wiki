@@ -91,8 +91,8 @@ To evaluate AI relative to individual human voters, we define analogous measures
 #### (a) AI Headcount Alignment per Proposal
 
 $$
-H^{\mathrm{AI}}_{p} =
-\frac{\left\lvert\,\left\{\, i \;\middle|\; \text{vote}_{i,p} = \text{AI}_{p} \,\right\}\,\right\rvert}
+H^{AI}_{p} = 
+\frac{\big|\,\{\, i \;:\; \text{vote}_{i,p} = \text{AI}_{p} \,\}\,\big|}
      {N^{\text{voters}}_{p}}
 $$
 Fraction of voters whose choice matched the AI’s choice.
