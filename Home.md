@@ -131,7 +131,7 @@ or **a representative of democratic consensus** (voter perspective).
 ## **4. Results**
 
 
-## old, etc, memos
+## cf) old, etc, memos
 
 > ### **3) DeFiLlama and CoinMarketCap MCP (Performance Metrics)**
 > Source: DeFiLlama(https://defillama.com) (TVL) and CoinMarketCap(https://coinmarketcap.com) (Token Price) APIs  
