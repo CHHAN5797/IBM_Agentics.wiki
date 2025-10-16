@@ -72,8 +72,7 @@ A^{AI}_{p} =
 \frac{\sum_{i} w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{AI}_{p}\big]}{T_{p}}
 $$
 
-\( \overline{A}^{AI} \) represents the **overall degree to which the AI’s decisions align with the majority of token-weighted voting power across all proposals.  
-It also represents the **share of total tokens that voted the same way as the AI.
+This represents the overall degree to which the AI’s decisions align with the majority of token-weighted voting power across all proposals. It also represents the **share of total tokens that voted the same way as the AI.
 
 
 ### (c) Voter-level Token-weighted Benchmark
@@ -90,7 +89,7 @@ Measures how much of a voter’s token share typically aligned with the winning 
 
 ### **3.2 Headcount-based Alignment (Voter-level Comparison)**
 
-To evaluate AI relative to individual human voters, we define analogous measures in **headcount scale**.
+To evaluate AI relative to individual human voters, we define analogous measures in headcount scale.
 
 #### (a) AI Headcount Alignment per Proposal
 
