@@ -6,13 +6,12 @@
 
 In decentralized autonomous organizations (DAOs), governance proposals are presented as natural-language texts, inviting token holders to collectively deliberate and vote on policy or protocol changes. These decisions represent one of the most transparent and large-scale manifestations of collective intelligence in digital economies.
 
-This project introduces DAO AI, an agentic governance analysis framework that simulates autonomous decision-making on DAO proposals and systematically compares it with real-world collective outcomes by multiple token holders. Built upon a multi-agent orchestration system using the MCPs, DAO AI deploys a network of specialized agents that gather and reason over heterogeneous evidence. Each is responsible for distinct data modalities, including proposal metadata (Snapshot MCP), forum discourse (Forum MCP), on-chain transaction activity (BigQuery MCP), token price and TVL metrics (DeFiLlama MCP), and token fundamentals (CoinMarketCap MCP). The pipeline currently spans over 3,200 governance proposals across major DAOs such as Aave, Uniswap, and Lido. Each agent contributes context-specific insights, allowing the system to infer the most economically rational stance among multiple governance options.
+The goal of this project is to empirically evaluate whether agentic AI systems can replicate or improve the quality of collective decision-making in decentralized governance.
+By systematically comparing AI-simulated votes with real human voting outcomes across thousands of DAO proposals, the study investigates how closely AI aligns with both the distribution of governance power (token-weighted decisions) and the collective consensus of individual voters.
 
-The simulated agentic decisions are then empirically compared with the actual community vote outcomes, using post-decision token price and TVL responses as measurable indicators of decision quality. This comparison enables counterfactual evaluation of how AI-assisted governance could have altered real-world performance. 
+This project introduces DAO AI, an agentic governance analysis framework that simulates autonomous decision-making on DAO proposals and systematically compares it with real-world collective outcomes by multiple token holders. Built upon a multi-agent orchestration system using the MCPs, DAO AI deploys a network of specialized agents that gather and reason over heterogeneous evidence. Each is responsible for distinct data modalities, including proposal metadata (Snapshot MCP), forum discourse (Forum MCP), on-chain transaction activity (BigQuery MCP), and token fundamentals (CoinMarketCap MCP). The pipeline currently spans over 3,383 governance proposals across major 8 DAOs such as Aave, Uniswap, and Lido. Each agent contributes context-specific insights, allowing the system to infer the most rational stance among multiple governance options.
 
 By integrating language-based reasoning, multi-modal analytics, and decentralized governance data, DAO AI provides a scalable experimental testbed for studying how agentic AI systems can participate in, and potentially improve, the efficiency of collective decision-making in open digital organizations.
-
-This project develops a large-scale agentic AI system for decentralized autonomous organization (DAO) governance proposal decision-making and counterfactual decision evaluation. Built upon the MCP framework, the system orchestrates multiple specialized micro-agents. 
 
 ---
 
@@ -30,13 +29,13 @@ DAO AI operates through a modular multi-agent architecture implemented via the M
 > **Data collected:** Thread-level texts written by token holders participating in governance discussions.  
 > **Purpose:** Captures the *qualitative reasoning and collective deliberation process* preceding each vote.  
 > By performing **sentiment and stance analysis** (supportive, neutral, or opposing) on token-holder comments, this MCP quantifies the tone, polarization, and support dynamics in community discourse, providing a linguistic signal that complements quantitative voting data.
-
+'''
 > ### **3) DeFiLlama and CoinMarketCap MCP (Performance Metrics)**
 > Source: DeFiLlama(https://defillama.com) (TVL) and CoinMarketCap(https://coinmarketcap.com) (Token Price) APIs  
 > **Data collected:** Protocol-level token prices, total value locked (TVL), revenue, and trading volume time series; daily open–high–low–close (OHLC) data for each governance token.  
 > **Purpose:** Quantifies the economic consequences of governance outcomes and provides the empirical basis for counterfactual market evaluation.  
 > By comparing the **realized market response** following the community’s actual decision with the **simulated counterfactual response** that would have occurred under the agentic AI’s choice, this MCP pair enables direct estimation of how AI-assisted decision-making could have influenced protocol-level financial performance.
-
+''' 
 > ### **4) Voting Dynamics Analysis MCP (Temporal Patterns of Collective Decision-Making)**
 > Source: Snapshot.org (https://snapshot.org) API — *voting history endpoint*  
 > **Data collected:** Individual voting records including voter addresses, voting power, timestamps, and selected options for each proposal.  
