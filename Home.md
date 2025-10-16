@@ -62,15 +62,19 @@ S_{p} \=\ \frac{\sum_{i} w_{i,p}\*\mathbf{1}\big[\text{vote}_{i,p} = \text{final
 $$
 
 Measures the fraction of total voting power that supported the winning outcome.
-When \( S_p = 1 \), it indicates **complete consensus** — all voting power supported the winning option.  
-When \( S_p = 0.5 \), it reflects a **balanced or highly contested decision.**
+When \( S_p = 1 \), it indicates complete consensus, meaning all voting power supported the winning option.  
+When \( S_p = 0.5 \), it reflects a balanced or highly contested decision.
 
 
 #### (b) AI Token-weighted Alignment
 $$
-A^{\mathrm{AI}}_{p} = \frac{\sum_{i} w_{i,p}\*\mathbf{1}\big[\text{vote}_{i,p} = \text{AI}_{p}\big]}{T_{p}}
+A^{AI}_{p} = 
+\frac{\sum_{i} w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{AI}_{p}\big]}{T_{p}}
 $$
-\( \overline{A}^{AI} \) represents the **overall degree to which the AI’s decisions align with the majority of token-weighted voting power** across all proposals. Represents the share of total tokens that voted the same way as the AI.
+
+\( \overline{A}^{AI} \) represents the **overall degree to which the AI’s decisions align with the majority of token-weighted voting power across all proposals.  
+It also represents the **share of total tokens that voted the same way as the AI.
+
 
 ### (c) Voter-level Token-weighted Benchmark
 
@@ -81,7 +85,6 @@ $$
 $$
 
 Measures how much of a voter’s token share typically aligned with the winning outcomes. 
-\( |P_i| \) denotes the **number of proposals that voter \( i \) has participated in** — effectively, the count of voting instances for that individual.
 
 ---
 
@@ -106,7 +109,8 @@ $$
 \sum_{p \in P_{i}} \mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]
 $$
 
-Fraction of proposals in which voter \(i\) voted for the winning option.
+Fraction of proposals in which voter \(i\) voted for the winning option. \( \lvert P_i \rvert \) denotes the number of proposals that voter \( i \) has participated in.
+
 ---
 
 ### **3.3 Comparative Interpretation**
