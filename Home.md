@@ -111,22 +111,90 @@ $$
 Fraction of proposals in which voter \(i\) voted for the winning option. \( \lvert P_i \rvert \) denotes the number of proposals that voter \( i \) has participated in.
 
 ---
+---
 
-### **3.3 Comparative Interpretation**
+## **4.3 AI Token-weighted Alignment and Evaluation Framework**
 
-| Scale | AI Metric | Human Benchmark | Interpretation |
-|--------|------------|------------------|----------------|
-| **Token-weighted** | Ā<sup>AI</sup> | mean/median(Ã<sub>i</sub>) | AI vs *token majority*: does AI align with the governance power distribution? |
-| **Headcount** | Ĥ<sup>AI</sup> | mean/median(Â<sub>i</sub>) | AI vs *voter majority*: does AI align with the average human participant? |
+### **(a) Definition of AI Token-weighted Alignment**
 
-A higher Ā<sup>AI</sup> than median(Ã<sub>i</sub>) indicates that  
-the AI tends to side with **the token-weighted majority**,  
-while a higher Ĥ<sup>AI</sup> than median(Â<sub>i</sub>)  
-suggests that AI aligns **more closely with the majority of individual voters.**
+For each proposal \(p\), we define the token-weighted alignment of the AI’s choice as:
 
-Together, these comparisons allow us to interpret whether Agentic AI behaves more like  
-**a rational delegate of governance power** (token perspective)  
-or **a representative of democratic consensus** (voter perspective).
+$$
+A^{AI}_{p} =
+\frac{\sum_{i} w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{AI}_{p}\big]}{T_{p}}
+$$
+
+where  
+- \(w_{i,p}\) is the voting power (token count) of voter \(i\) in proposal \(p\),  
+- \(T_p = \sum_i w_{i,p}\) is the total voting power cast,  
+- \(\text{AI}_{p}\) is the option chosen by the agentic AI system for proposal \(p\).
+
+This measures the **share of total voting power that voted the same way as the AI** in each proposal.
+
+---
+
+### **(b) Average AI Alignment Across Proposals**
+
+To obtain an aggregate measure across all proposals, we compute the mean AI alignment:
+
+$$
+\overline{A}^{AI} = \frac{1}{|P|} \sum_{p \in P} A^{AI}_{p}
+$$
+
+where \( |P| \) is the total number of proposals evaluated.
+
+\(\overline{A}^{AI}\) represents the **overall degree to which the AI’s simulated decisions align with the majority of token-weighted voting power** across all DAO proposals.  
+In other words, it quantifies how closely the AI’s choices resemble those favored by the majority of tokens in the system.
+
+---
+
+### **(c) Human-level Benchmark for Comparison**
+
+For each human voter \(i\), we define a token-weighted alignment measure:
+
+$$
+\tilde{A}_{i} =
+\frac{\sum_{p \in P_i} w_{i,p}\,\mathbf{1}\big[\text{vote}_{i,p} = \text{final}_{p}\big]}
+     {\sum_{p \in P_i} w_{i,p}}
+$$
+
+Here, \(P_i\) is the set of proposals that voter \(i\) participated in.  
+\(\tilde{A}_i\) measures **how often the voter’s tokens were aligned with the final winning outcomes**, averaged across all proposals they voted on.
+
+---
+
+### **(d) Evaluation Framework**
+
+To assess whether the AI behaves more like the collective token majority or an average human voter,  
+we compare the aggregate AI alignment \(\overline{A}^{AI}\) with the distribution of human alignments \(\tilde{A}_i\):
+
+$$
+\overline{A}^{AI} \quad \text{vs.} \quad
+\text{mean}(\tilde{A}_i),\; \text{median}(\tilde{A}_i)
+$$
+
+- If \( \overline{A}^{AI} > \text{median}(\tilde{A}_i) \):  
+  The AI is **more often aligned with the dominant token-weighted decisions** than the typical human voter.
+
+- If \( \overline{A}^{AI} < \text{median}(\tilde{A}_i) \):  
+  The AI is **less aligned with collective voting power**, behaving more idiosyncratically or contrarian to majority preferences.
+
+---
+
+### **(e) Interpretation**
+
+| Metric | Level | Meaning |
+|---------|--------|----------|
+| \(A^{AI}_p\) | Proposal-level | Token-weighted share of voters aligned with AI in a single proposal |
+| \(\overline{A}^{AI}\) | Global (AI average) | AI’s overall alignment with token majority across proposals |
+| \(\tilde{A}_i\) | Human-level | Each voter’s average token-weighted alignment with final outcomes |
+| Comparison | Evaluation | Indicates whether AI aligns more closely with token-weighted consensus than typical human voters |
+
+---
+
+**In summary**,  
+\(\overline{A}^{AI}\) provides a holistic benchmark of the AI’s consistency with the economic majority in DAO governance.  
+By comparing it to the average or median \(\tilde{A}_i\), we can quantify whether **agentic AI behaves more like a rational delegate (aligned with token power)** or a **democratic participant (aligned with average human voters)** in decentralized decision-making.
 
 ---
 
