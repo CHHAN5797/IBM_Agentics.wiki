@@ -43,8 +43,7 @@ DAO AI operates through a modular multi-agent architecture implemented via the M
 ---
 
 ## **3. Methodology**
-To evaluate the potential effectiveness of agentic AI in DAO governance, we compare the AI-simulated decisions with the actual collective outcomes at both the proposal and voter levels.  
-Rather than relying on post-vote market variables such as token price or TVL, the updated framework evaluates alignment, which is the degree to which AI and human decisions coincide across governance outcomes.
+To evaluate the potential effectiveness of agentic AI in DAO governance, we compare the AI-simulated decisions with the actual collective outcomes at both the proposal and voter levels. The framework evaluates alignment, which is the degree to which AI and human decisions coincide across governance outcomes.
 
 The evaluation proceeds in two complementary scales:
 
